@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+/* =========================
+   Base (Estilo 1: Branco)
+   ========================= */
+:root {
+  --background: #ffffff;
+  --foreground: #0f0f14;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* evita que o título da seção fique escondido atrás do header sticky */
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+/* =========================
+   Menu responsivo (Header)
+   ========================= */
+/* Desktop */
+.desktop-menu {
+  display: flex;
+  gap: 20px;
+}
+
+/* Mobile */
+.mobileMenuBtn {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .desktop-menu {
+    display: none !important;
+  }
+
+  .mobileMenuBtn {
+    display: inline-flex !important;
+    align-items: center;
+  }
+}
+
+/* =========================
+   Animação "ar quente" (opcional)
+   Mantemos caso você use no Hero/ONE
+   ========================= */
+@keyframes heatFloat1 {
+  0% {
+    transform: translate3d(-50%, -50%, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(-52%, -48%, 0) scale(1.08);
+  }
+
+  100% {
+    transform: translate3d(-50%, -50%, 0) scale(1);
+  }
+}
+
+@keyframes heatFloat2 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.12);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.heat-blob-1 {
+  animation: heatFloat1 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.heat-blob-2 {
+  animation: heatFloat2 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes iv-spin-vertical {
+  from {
+    transform: rotateY(0deg);
+  }
+
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+.iv-logo-spin-vertical {
+  animation: iv-spin-vertical 4s linear infinite;
+  transform-style: preserve-3d;
+}
+
+.iv-logo-spin-vertical {
+  animation: iv-spin-vertical 4s linear infinite;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+body {
+  background-color: #ffffff;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: -200px;
+  right: -200px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, transparent 70%);
+  filter: blur(120px);
+  z-index: -1;
+}
+
+body {
+  background-color: #ffffff;
+  background-image: radial-gradient(rgba(124, 58, 237, 0.04) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
